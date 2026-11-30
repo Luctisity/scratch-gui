@@ -720,6 +720,7 @@ class Blocks extends React.Component {
                         onRequestClose={onRequestCloseExtensionLibrary}
                         onOpenCustomExtensionModal={onOpenCustomExtensionModal || reduxOnOpenCustomExtensionModal}
                         allowedExtensions={this.props.allowedExtensions}
+                        localExtensions={this.props.localExtensions}
                     />
                 ) : null}
                 {customProceduresVisible ? (

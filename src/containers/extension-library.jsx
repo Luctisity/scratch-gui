@@ -41,14 +41,16 @@ const translateGalleryItem = (extension, locale) => ({
 
 let cachedGallery = null;
 
-const fetchLibrary = async (allowedExtensions) => {
+const fetchLibrary = async (allowedExtensions, localExtensions = []) => {
     const res = await fetch('https://extensions.turbowarp.org/generated-metadata/extensions-v0.json');
     if (!res.ok) {
         throw new Error(`HTTP status ${res.status}`);
     }
     const data = await res.json();
 
-    const getExtensionUrl = slug => `https://extensions.turbowarp.org/${slug}.js`;
+    const getExtensionUrl = slug => localExtensions.includes(slug)
+        ? `https://luctisity.azzie.lol/extensions/${slug}.js`
+        : `https://extensions.turbowarp.org/${slug}.js`;
 
     const extensions = data.extensions.filter(extension => {
         if (!allowedExtensions) return true;
@@ -113,7 +115,7 @@ class ExtensionLibrary extends React.PureComponent {
                 });
             }, 750);
 
-            fetchLibrary(this.props.allowedExtensions)
+            fetchLibrary(this.props.allowedExtensions, this.props.localExtensions ?? [])
                 .then(gallery => {
                     cachedGallery = gallery;
                     this.setState({
@@ -204,6 +206,7 @@ class ExtensionLibrary extends React.PureComponent {
 
 ExtensionLibrary.propTypes = {
     allowedExtensions: PropTypes.arrayOf(PropTypes.string),
+    localExtensions: PropTypes.arrayOf(PropTypes.string),
     intl: intlShape.isRequired,
     onCategorySelected: PropTypes.func,
     onEnableProcedureReturns: PropTypes.func,

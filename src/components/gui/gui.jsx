@@ -78,6 +78,7 @@ const GUIComponent = props => {
         activeTabIndex,
         alertsVisible,
         allowedExtensions,
+        localExtensions,
         assetPreviewHost,
         authorId,
         authorThumbnailUrl,
@@ -410,6 +411,7 @@ const GUIComponent = props => {
                                             theme={theme}
                                             vm={vm}
                                             allowedExtensions={allowedExtensions}
+                                            localExtensions={localExtensions}
                                         />
                                     </Box>
                                     <Box className={styles.extensionButtonContainer}>
@@ -474,6 +476,7 @@ GUIComponent.propTypes = {
     accountMenuOptions: AccountMenuOptionsPropTypes,
     activeTabIndex: PropTypes.number,
     allowedExtensions: PropTypes.arrayOf(PropTypes.string),
+    localExtensions: PropTypes.arrayOf(PropTypes.string),
     assetPreviewHost: PropTypes.string,
     authorId: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]), // can be false
     authorThumbnailUrl: PropTypes.string,
