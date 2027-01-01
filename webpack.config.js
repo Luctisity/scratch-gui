@@ -5,7 +5,6 @@ const webpack = require('webpack');
 
 // Plugins
 const CopyWebpackPlugin = require('copy-webpack-plugin');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 // PostCss
 const autoprefixer = require('autoprefixer');
@@ -148,20 +147,41 @@ const base = {
                             autoprefixer
                         ]
                     }
-                }
-            }]
-        }]
+                }, {
+                    loader: 'postcss-loader',
+                    options: {
+                        ident: 'postcss',
+                        plugins: function () {
+                            return [
+                                postcssImport,
+                                postcssVars,
+                                autoprefixer
+                            ];
+                        }
+                    }
+                }]
+            },
+            {
+                test: /\.(svg|png|wav|mp3|gif|jpg|woff2|hex)$/,
+                loader: 'url-loader',
+                options: {
+                    limit: 2048,
+                    outputPath: 'static/assets/',
+                    esModule: false,
+                },
+            },
+        ],
     },
     plugins: [
         new CopyWebpackPlugin({
             patterns: [
                 {
                     from: 'node_modules/scratch-blocks/media',
-                    to: 'static/blocks-media/default'
+                    to: 'static/blocks-media/default',
                 },
                 {
                     from: 'node_modules/scratch-blocks/media',
-                    to: 'static/blocks-media/high-contrast'
+                    to: 'static/blocks-media/high-contrast',
                 },
                 {
                     from: 'src/lib/themes/blocks/high-contrast-media/blocks-media',

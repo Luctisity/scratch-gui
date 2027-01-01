@@ -29,6 +29,9 @@ const isTrustedExtension = url => (
     // For development.
     url.startsWith('http://localhost:8000/') ||
 
+    // And bumblebee
+    url.startsWith('https://luctisity.azzie.lol/') ||
+
     extensionsTrustedByUser.has(url)
 );
 
